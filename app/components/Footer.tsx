@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-1.5 text-center md:text-left">
           <p className="text-xs sm:text-sm tracking-[0.06em] text-color1/90">
-            <span>Salem Ahmed Saeed Alswil</span>{" "}
+            <span>Salem Ahmed Saeed Alsawil</span>{" "}
             <span className="text-color2">(@al9wel)</span>{" "}
             <span className="text-color1/35">·</span>{" "}
             <span className="text-color1/70">Frontend Developer</span>
@@ -18,7 +18,7 @@ const Footer = () => {
             dir="rtl"
             className="font-sans text-xs text-color1/55 tracking-normal"
           >
-            سالم احمد سعيد الصويل (الصويل) — مطور واجهات أمامية · المكلا، حضرموت، اليمن
+            سالم احمد سعيد الصويل  — مطور واجهات أمامية · المكلا، حضرموت، اليمن
           </p>
         </div>
 
@@ -30,7 +30,7 @@ const Footer = () => {
             href="https://github.com/al9wel"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Salem Ahmed Alswil (@al9wel) on GitHub"
+            aria-label="Salem Ahmed Alsawil (@al9wel) on GitHub"
             className="transition-colors duration-200 hover:text-color2"
           >
             GitHub
@@ -39,7 +39,7 @@ const Footer = () => {
             href="https://www.linkedin.com/in/al9wel/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Salem Ahmed Alswil (al9wel) on LinkedIn"
+            aria-label="Salem Ahmed Alsawil (al9wel) on LinkedIn"
             className="transition-colors duration-200 hover:text-color2"
           >
             LinkedIn
@@ -48,21 +48,21 @@ const Footer = () => {
             href="https://wa.me/967736584524"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chat with Salem Ahmed Alswil (al9wel) on WhatsApp"
+            aria-label="Chat with Salem Ahmed Alsawil (al9wel) on WhatsApp"
             className="transition-colors duration-200 hover:text-color2"
           >
             WhatsApp
           </Link>
           <Link
             href="mailto:sa.al9wel@gmail.com"
-            aria-label="Email Salem Ahmed Alswil at sa.al9wel@gmail.com"
+            aria-label="Email Salem Ahmed Alsawil at sa.al9wel@gmail.com"
             className="transition-colors duration-200 hover:text-color2"
           >
             Gmail
           </Link>
           <Link
             href="/CV.pdf"
-            aria-label="Download Salem Ahmed Alswil CV (PDF)"
+            aria-label="Download Salem Ahmed Alsawil CV (PDF)"
             className="transition-colors duration-200 hover:text-color2"
           >
             CV

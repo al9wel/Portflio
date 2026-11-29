@@ -17,19 +17,42 @@ import {
   SiVite,
 } from "react-icons/si";
 import ProjectCard from "../components/ProjectCard";
-import portflio from "../assets/images/portflio.png";
-import weather from "../assets/images/weather.png";
-import animated from "../assets/images/animated.png";
-import todolist from "../assets/images/todolist.png";
-import tawasol from "../assets/images/tawasol.png";
-import prayer from "../assets/images/prayertimes.png";
-import xo from "../assets/images/tictactoe.png";
-import skills from "../assets/images/skills.png";
-import alkhair from "../assets/images/alkhair.png";
-import files from "../assets/images/files.jpg";
-import hadramedia from "../assets/images/hadramedia.jpg";
+import type { ProjectImageKey } from "../components/ProjectDetails";
 
-const projects = [
+type ProjectItem = {
+  id: number;
+  title: string;
+  tech: React.ReactNode[];
+  description: string;
+  features: string[];
+  color: string;
+  githup: string;
+  preview?: string;
+  imageKey: ProjectImageKey;
+};
+
+const projects: ProjectItem[] = [
+  {
+    id: 11,
+    title: "Wadi Al-Ain Organization",
+    tech: [
+      <SiReact key={1} className="size-6 sm:size-7" />,
+      <SiTypescript key={2} className="size-6 sm:size-7" />,
+      <SiVite key={3} className="size-6 sm:size-7" />,
+      <SiShadcnui key={4} className="size-6 sm:size-7" />,
+      <SiReactquery key={5} className="size-6 sm:size-7" />,
+    ],
+    description: `An internal archiving and organizational management SPA built for Wadi Al-Ain Organization for Community Development, featuring a full Arabic RTL interface for departments, employee lifecycle management, document attachments, and audit trails.`,
+    features: [
+      "Organizational & Employee Management – Manage administrative departments, user accounts, activation states, and first-login password onboarding.",
+      "Document Attachments & Signed URLs – Upload, preview, and download official employee documents via secure temporary signed URLs.",
+      "Centralized Activity & Audit Logs – Track create, update, and status-change operations with before-and-after field diffs.",
+      "Scalable Feature-Based Architecture – Built with React 19, TypeScript, TanStack Query & Table, Zustand, React Hook Form, Zod, and Shadcn UI.",
+    ],
+    color: "bg-blue-900/40",
+    githup: "https://github.com/al9wel/wadi-alain-organization",
+    imageKey: "wadi-alain-org",
+  },
   {
     id: 0,
     title: "Files Archive & Tax Services",
@@ -50,11 +73,11 @@ const projects = [
     color: "bg-amber-800/40",
     githup: "https://github.com/al9wel/File-Archiving-and-Taxpayer-Services-System",
     preview: "https://file-archiving-and-taxpayer-service.vercel.app",
-    image: files,
+    imageKey: "files",
   },
   {
     id: 1,
-    title: "Portflio",
+    title: "Portfolio",
     tech: [
       <SiNextdotjs key={1} className="size-6 sm:size-7" />,
       <SiTypescript key={2} className="size-6 sm:size-7" />,
@@ -70,7 +93,51 @@ const projects = [
     color: "bg-pink-800/40",
     githup: "https://github.com/al9wel/Portflio",
     preview: "https://al9wel.vercel.app/",
-    image: portflio,
+    imageKey: "portflio",
+  },
+  {
+    id: 13,
+    title: "Midad Platform",
+    tech: [
+      <SiNextdotjs key={1} className="size-6 sm:size-7" />,
+      <SiTypescript key={2} className="size-6 sm:size-7" />,
+      <SiTailwindcss key={3} className="size-6 sm:size-7" />,
+      <SiSupabase key={4} className="size-6 sm:size-7" />,
+      <SiShadcnui key={5} className="size-6 sm:size-7" />,
+    ],
+    description: `A Yemeni Arabic RTL educational platform connecting students, teachers, educational supervisors, counselors, and system administrators with structured lessons, Q&A, articles, guidance channels, and AI-powered study assistants.`,
+    features: [
+      "Multi-Role Portals – Dedicated dashboards for Students, Teachers, Educational Supervisors, Counselors, and System Admins.",
+      "AI-Powered Learning Assistance – Built-in platform copilot, lesson assistant, and student insights powered by Google Gemini.",
+      "Content & Guidance Management – Structured subjects, lessons with attachments, Q&A, articles, and counseling workflows.",
+      "Modern Full-Stack Architecture – Built with Next.js 16 App Router, React 19, TypeScript, Supabase, Tailwind CSS v4, Radix UI, and Zod.",
+    ],
+    color: "bg-emerald-800/40",
+    githup: "https://github.com/al9wel/Tech-Speakers-Learning-Platform",
+    preview: "https://tech-speakers-learning-platform.vercel.app",
+    imageKey: "midad",
+  },
+  {
+    id: 12,
+    title: "Wasl - EvanCode Task",
+    tech: [
+      <SiReact key={1} className="size-6 sm:size-7" />,
+      <SiTypescript key={2} className="size-6 sm:size-7" />,
+      <SiVite key={3} className="size-6 sm:size-7" />,
+      <SiShadcnui key={4} className="size-6 sm:size-7" />,
+      <SiReactquery key={5} className="size-6 sm:size-7" />,
+    ],
+    description: `A modern Arabic RTL delivery order tracking dashboard (Wasl) built for EvanCode Task #56, featuring interactive analytics charts, real-time search, sorting, filtering, and complete loading, error, and empty UI states.`,
+    features: [
+      "Interactive Analytics Dashboard – Daily KPIs, delivery movement charts, order status distribution, and recent incoming orders.",
+      "Orders Management & Filtering – Instant customer search, sorting by date or amount, status filters, pagination, and full CRUD modals.",
+      "Complete UI States & Responsive RTL – Skeleton loaders, error recovery with retry, empty states, light/dark mode, and mobile card views.",
+      "Modern Stack – Built with React 19, TypeScript, Vite, Tailwind CSS v4, Shadcn UI, TanStack Query & Table, Recharts, and Motion.",
+    ],
+    color: "bg-lime-800/40",
+    githup: "https://github.com/al9wel/EvanCode-Task-56-al9wel",
+    preview: "https://evan-code-task-56-al9wel.vercel.app/",
+    imageKey: "wasl-evancode",
   },
   {
     id: 2,
@@ -92,7 +159,7 @@ const projects = [
     color: "bg-cyan-800/40",
     githup: "https://github.com/al9wel/alkhair",
     preview: "https://al9wel-8.vercel.app/",
-    image: alkhair,
+    imageKey: "alkhair",
   },
   {
     id: 3,
@@ -113,7 +180,7 @@ const projects = [
     color: "bg-slate-800/40",
     githup: "https://github.com/al9wel/Hadramedia",
     preview: "https://hadramedia.vercel.app",
-    image: hadramedia,
+    imageKey: "hadramedia",
   },
   {
     id: 4,
@@ -134,7 +201,7 @@ Users can search for any city and instantly get current weather data, with langu
     color: "bg-green-800/40",
     githup: "https://github.com/al9wel/WeatherApp",
     preview: "https://al9wel-7.vercel.app/",
-    image: weather,
+    imageKey: "weather",
   },
   {
     id: 5,
@@ -154,7 +221,7 @@ The project includes two sections — Home and About — where different animati
     color: "bg-blue-800/40",
     githup: "https://github.com/al9wel/Animated-Landing-Page",
     preview: "https://al9wel-6.vercel.app/",
-    image: animated,
+    imageKey: "animated",
   },
   {
     id: 6,
@@ -174,7 +241,7 @@ This project helps users organize their daily tasks efficiently and sort the tas
     color: "bg-red-800/40",
     githup: "https://github.com/al9wel/React-To-Do-List",
     preview: "https://al9wel-5.vercel.app/",
-    image: todolist,
+    imageKey: "todolist",
   },
   {
     id: 7,
@@ -194,7 +261,7 @@ The app allows users to create accounts, log in, post content, view others’ po
     color: "bg-cyan-800/40",
     githup: "https://github.com/al9wel/Tawasol",
     preview: "https://al9wel-4.vercel.app/",
-    image: tawasol,
+    imageKey: "tawasol",
   },
   {
     id: 8,
@@ -214,7 +281,7 @@ The project focuses on simplicity, accuracy, and responsiveness — making it ea
     color: "bg-indigo-800/40",
     githup: "https://github.com/al9wel/Parayer-Times",
     preview: "https://al9wel-3.vercel.app/",
-    image: prayer,
+    imageKey: "prayer",
   },
   {
     id: 9,
@@ -234,7 +301,7 @@ This project supports both Single Player (vs Computer) and Two Player modes, pro
     color: "bg-pink-800/40",
     githup: "https://github.com/al9wel/TIC-TAC-TOE",
     preview: "https://al9wel-2.vercel.app/",
-    image: xo,
+    imageKey: "xo",
   },
   {
     id: 10,
@@ -253,14 +320,14 @@ This project focuses on creating a modern, visually appealing webpage that adapt
     color: "bg-purple-800/40",
     githup: "https://github.com/al9wel/Skills",
     preview: "https://al9wel-1.vercel.app/",
-    image: skills,
+    imageKey: "skills",
   },
 ];
 
 const Projects = () => {
   return (
     <section id="projects" className="p-2 min-h-screen overflow-hidden">
-      <div className=" relative">
+      <div className="relative">
         <SectionTitle title={"Projects"} />
       </div>
       <div className="mt-12">
