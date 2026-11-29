@@ -113,46 +113,35 @@ body {
 }
 
 
-@keyframes noise {
+.hero-scan-slit {
+    clip-path: inset(0 100% 0 0);
+    animation: hero-scan-slit 9.5s cubic-bezier(0.45, 0, 0.25, 1) 2.8s infinite;
+    will-change: clip-path;
+}
 
+@keyframes hero-scan-slit {
     0%,
-    100% {
-        transform: translate(0, 0);
-    }
-
-    10% {
-        transform: translate(-5%, -10%);
-    }
-
-    20% {
-        transform: translate(-15%, 5%);
+    24% {
+        clip-path: inset(0 100% 0 0%);
     }
 
     30% {
-        transform: translate(7%, -25%);
+        clip-path: inset(0 84% 0 0%);
     }
 
-    40% {
-        transform: translate(-5%, 25%);
+    62% {
+        clip-path: inset(0 0% 0 84%);
     }
 
-    50% {
-        transform: translate(-15%, 10%);
+    68%,
+    100% {
+        clip-path: inset(0 0% 0 100%);
     }
+}
 
-    60% {
-        transform: translate(15%, 0%);
-    }
-
-    70% {
-        transform: translate(0%, 15%);
-    }
-
-    80% {
-        transform: translate(3%, 35%);
-    }
-
-    90% {
-        transform: translate(-10%, 10%);
+@media (prefers-reduced-motion: reduce) {
+    .hero-scan-slit {
+        animation: none;
+        display: none;
     }
 }
