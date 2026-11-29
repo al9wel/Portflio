@@ -143,14 +143,19 @@ const Hero = () => {
                 className="mx-auto mt-8 md:mt-11 max-w-4xl border-t border-color1/15 pt-5 md:pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"
             >
                 <p className="text-xs sm:text-sm leading-relaxed text-color1/70 max-w-lg text-center sm:text-left">
-                    I’m an experienced web developer who designs and builds{" "}
+                    I’m{" "}
+                    <strong className="font-normal text-color1">
+                        Salem Alswil (al9wel)
+                    </strong>
+                    , a Frontend Developer crafting{" "}
                     <span className="text-color1">memorable web experiences</span>{" "}
-                    for brands of all sizes.
+                    with React &amp; Next.js for brands of all sizes.
                 </p>
 
                 <div className="flex items-center justify-center sm:justify-end gap-5 shrink-0">
                     <a
                         href="#projects"
+                        aria-label="Explore featured frontend projects"
                         className="group inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-color1/55 transition-colors duration-300 hover:text-color1"
                     >
                         <span>Work</span>
@@ -164,6 +169,7 @@ const Hero = () => {
                         href="https://wa.me/+967736584524"
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label="Contact Salem Alswil (al9wel) via WhatsApp"
                         className="group inline-flex items-center gap-2.5 rounded-sm border border-color1/30 bg-color1/[0.04] px-5 py-2.5 text-xs sm:text-sm uppercase tracking-[0.16em] text-color1 transition-all duration-300 hover:border-color2 hover:bg-color2 hover:text-[#101010]"
                     >
                         <span>Contact Me</span>

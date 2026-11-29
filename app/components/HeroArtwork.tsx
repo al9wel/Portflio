@@ -60,7 +60,7 @@ const PlateContent = ({
         className={`flex items-center justify-between font-mono text-[9px] sm:text-[10px] tracking-[0.22em] uppercase ${inkMuted}`}
       >
         <span>FIG. 01 // PLATE</span>
-        <span>12.7855°N · 45.0187°E</span>
+        <span>14.5425°N · 49.1242°E</span>
       </div>
 
       {/* Subtle architectural baseline guide behind typography */}
