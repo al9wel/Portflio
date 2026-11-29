@@ -79,6 +79,14 @@ export const KNOWS_ABOUT_TOPICS = [
 
 export const FEATURED_PROJECTS_SCHEMA = [
   {
+    name: "Wadi Al-Ain Organization",
+    url: "https://github.com/al9wel/wadi-alain-organization",
+    codeRepository: "https://github.com/al9wel/wadi-alain-organization",
+    description:
+      "Internal Arabic RTL archiving and organizational management SPA built for Wadi Al-Ain Organization for Community Development using React, TypeScript, Vite, Shadcn UI, TanStack Query, and Zustand.",
+    programmingLanguage: ["TypeScript", "React"],
+  },
+  {
     name: "Files Archive & Tax Services System",
     url: "https://file-archiving-and-taxpayer-service.vercel.app",
     codeRepository:
@@ -94,6 +102,23 @@ export const FEATURED_PROJECTS_SCHEMA = [
     description:
       "Editorial kinetic portfolio website built with Next.js, TypeScript, Tailwind CSS, and Motion, deployed on Netlify and Vercel.",
     programmingLanguage: ["TypeScript", "Next.js", "React"],
+  },
+  {
+    name: "Midad Platform",
+    url: "https://tech-speakers-learning-platform.vercel.app",
+    codeRepository:
+      "https://github.com/al9wel/Tech-Speakers-Learning-Platform",
+    description:
+      "Yemeni Arabic RTL educational platform connecting students, teachers, supervisors, counselors, and admins with AI-powered study assistants built using Next.js, TypeScript, Supabase, Tailwind CSS, and Google Gemini.",
+    programmingLanguage: ["TypeScript", "Next.js", "React"],
+  },
+  {
+    name: "Wasl - EvanCode Task",
+    url: "https://evan-code-task-56-al9wel.vercel.app/",
+    codeRepository: "https://github.com/al9wel/EvanCode-Task-56-al9wel",
+    description:
+      "Modern Arabic RTL delivery order tracking dashboard built with React, TypeScript, Vite, Tailwind CSS, Shadcn UI, TanStack Query, TanStack Table, and Recharts.",
+    programmingLanguage: ["TypeScript", "React"],
   },
   {
     name: "Alkhair Retail Management System",
@@ -156,20 +181,20 @@ export const structuredDataGraph = {
       width: 1200,
       height: 630,
       caption:
-        "Salem Ahmed Saeed Alswil (al9wel) — Frontend Developer Portfolio",
+        "Salem Ahmed Saeed Alsawil (al9wel) — Frontend Developer Portfolio",
     },
     {
       "@type": "Person",
       "@id": `${PRIMARY_SITE_URL}/#person`,
-      name: "Salem Ahmed Alswil",
+      name: "Salem Ahmed Alsawil",
       givenName: "Salem",
       additionalName: "Ahmed Saeed",
-      familyName: "Alswil",
+      familyName: "Alsawil",
       identifier: "al9wel",
       alternateName: [...PERSON_ALTERNATE_NAMES],
       jobTitle: ["Frontend Developer", "مطور واجهات أمامية"],
       description:
-        "Salem Ahmed Saeed Alswil (known online as al9wel / سالم احمد سعيد الصويل) is a Yemeni Frontend Developer specializing in React, Next.js, TypeScript, Tailwind CSS, interactive motion design, and modern web applications.",
+        "Salem Ahmed Saeed Alsawil (also spelled Salem Ahmed Saeed Alswil, known online as al9wel / سالم احمد سعيد الصويل) is a Yemeni Frontend Developer specializing in React, Next.js, TypeScript, Tailwind CSS, interactive motion design, and modern web applications.",
       nationality: {
         "@type": "Country",
         name: "Yemen",
@@ -214,8 +239,9 @@ export const structuredDataGraph = {
       "@id": `${PRIMARY_SITE_URL}/#website`,
       url: PRIMARY_SITE_URL,
       sameAs: [SECONDARY_SITE_URL],
-      name: "Salem Ahmed Alswil (al9wel) | Frontend Developer",
+      name: "Salem Ahmed Alsawil (al9wel) | Frontend Developer",
       alternateName: [
+        "Salem Ahmed Alsawil Portfolio",
         "Salem Ahmed Alswil Portfolio",
         "AL9WEL Portfolio",
         "al9wel",
@@ -223,7 +249,7 @@ export const structuredDataGraph = {
         "سالم الصويل",
       ],
       description:
-        "Official portfolio of Salem Ahmed Saeed Alswil (al9wel), Frontend Developer specializing in React, Next.js, TypeScript, and Tailwind CSS.",
+        "Official portfolio of Salem Ahmed Saeed Alsawil (al9wel), Frontend Developer specializing in React, Next.js, TypeScript, and Tailwind CSS.",
       publisher: {
         "@id": `${PRIMARY_SITE_URL}/#person`,
       },
@@ -236,9 +262,9 @@ export const structuredDataGraph = {
       "@type": ["ProfilePage", "WebPage"],
       "@id": `${PRIMARY_SITE_URL}/#webpage`,
       url: PRIMARY_SITE_URL,
-      name: "Salem Ahmed Alswil (al9wel) | Frontend Developer",
+      name: "Salem Ahmed Alsawil (al9wel) | Frontend Developer",
       description:
-        "Portfolio, skills, and frontend engineering projects of Salem Ahmed Saeed Alswil (al9wel / سالم احمد سعيد الصويل), Frontend Developer from Yemen.",
+        "Portfolio, skills, and frontend engineering projects of Salem Ahmed Saeed Alsawil (Salem Alswil / al9wel / سالم احمد سعيد الصويل), Frontend Developer from Yemen.",
       isPartOf: {
         "@id": `${PRIMARY_SITE_URL}/#website`,
       },
@@ -259,7 +285,7 @@ export const structuredDataGraph = {
     {
       "@type": "ItemList",
       "@id": `${PRIMARY_SITE_URL}/#projects`,
-      name: "Featured Frontend Development Projects by Salem Ahmed Alswil (al9wel)",
+      name: "Featured Frontend Development Projects by Salem Ahmed Alsawil (al9wel)",
       numberOfItems: FEATURED_PROJECTS_SCHEMA.length,
       itemListElement: FEATURED_PROJECTS_SCHEMA.map((project, idx) => ({
         "@type": "ListItem",

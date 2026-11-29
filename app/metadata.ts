@@ -14,12 +14,12 @@ export const metadata: Metadata = {
   category: "technology",
 
   title: {
-    default: "Salem Ahmed Alswil (al9wel) | Frontend Developer",
-    template: "%s | Salem Ahmed Alswil (al9wel)",
+    default: "Salem Ahmed Alsawil (al9wel) | Frontend Developer",
+    template: "%s | Salem Ahmed Alsawil (al9wel)",
   },
 
   description:
-    "Salem Ahmed Saeed Alswil (al9wel) is a Frontend Developer from Yemen specializing in React, Next.js, TypeScript, Tailwind CSS, and modern web applications.",
+    "Salem Ahmed Saeed Alsawil (al9wel) is a Frontend Developer from Yemen specializing in React, Next.js, TypeScript, Tailwind CSS, and modern web applications.",
 
   keywords: [
     ...PERSON_ALTERNATE_NAMES,
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
 
   authors: [
     {
-      name: "Salem Ahmed Saeed Alswil",
+      name: "Salem Ahmed Saeed Alsawil",
       url: PRIMARY_SITE_URL,
     },
   ],
 
-  creator: "Salem Ahmed Saeed Alswil (al9wel)",
-  publisher: "Salem Ahmed Alswil",
+  creator: "Salem Ahmed Saeed Alsawil (al9wel)",
+  publisher: "Salem Ahmed Alsawil",
 
   alternates: {
     canonical: PRIMARY_SITE_URL,
@@ -60,17 +60,17 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Salem Ahmed Alswil (al9wel) | Frontend Developer",
+    title: "Salem Ahmed Alsawil (al9wel) | Frontend Developer",
     description:
-      "Salem Ahmed Saeed Alswil (al9wel) — Frontend Developer building fast, interactive web experiences with React, Next.js, TypeScript, and Tailwind CSS.",
+      "Salem Ahmed Saeed Alsawil (al9wel) — Frontend Developer building fast, interactive web experiences with React, Next.js, TypeScript, and Tailwind CSS.",
     url: PRIMARY_SITE_URL,
-    siteName: "Salem Ahmed Alswil (al9wel) Portfolio",
+    siteName: "Salem Ahmed Alsawil (al9wel) Portfolio",
     images: [
       {
         url: "/portflio.png",
         width: 1200,
         height: 630,
-        alt: "Salem Ahmed Saeed Alswil (al9wel) — Frontend Developer Portfolio",
+        alt: "Salem Ahmed Saeed Alsawil (al9wel) — Frontend Developer Portfolio",
       },
     ],
     locale: "en_US",
@@ -80,13 +80,13 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Salem Ahmed Alswil (al9wel) | Frontend Developer",
+    title: "Salem Ahmed Alsawil (al9wel) | Frontend Developer",
     description:
-      "Salem Ahmed Saeed Alswil (al9wel) — Frontend Developer specializing in React, Next.js, TypeScript, and modern web applications.",
+      "Salem Ahmed Saeed Alsawil (al9wel) — Frontend Developer specializing in React, Next.js, TypeScript, and modern web applications.",
     images: [
       {
         url: "/portflio.png",
-        alt: "Salem Ahmed Saeed Alswil (al9wel) — Frontend Developer Portfolio",
+        alt: "Salem Ahmed Saeed Alsawil (al9wel) — Frontend Developer Portfolio",
       },
     ],
   },
@@ -105,6 +105,6 @@ export const metadata: Metadata = {
 
   icons: {
     icon: "/favicon.ico",
-    apple: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
 };

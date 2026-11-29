@@ -16,116 +16,81 @@
     scroll-behavior: smooth;
 }
 
+@supports not selector(::-webkit-scrollbar) {
+    html {
+        scrollbar-width: thin;
+        scrollbar-color: #b2b687 rgb(16, 16, 16);
+    }
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+::-webkit-scrollbar-track {
+    background: rgb(16, 16, 16);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(178, 182, 135, 0.55);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #d7bd78;
+}
+
+.dialog-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.dialog-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
 body {
     background-color: rgb(16, 16, 16);
     position: relative;
-    /* فقط، بدون z-index */
 }
-
-.bg-noise {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    /* خليها خلف الكل */
-    pointer-events: none;
-    user-select: none;
-    overflow: hidden;
-}
-
-.bg-noise::before {
-    content: '';
-    position: absolute;
-    top: -100%;
-    left: -50%;
-    width: 300%;
-    height: 300%;
-    background-image: url('./assets/images/noise.png');
-    background-repeat: repeat;
-    background-size: 200px 200px;
-    opacity: 0.06;
-    animation: noise 8s steps(10) infinite;
-    pointer-events: none;
-    user-select: none;
-}
-
-
 
 .socials:hover div {
     background-color: #00000000;
     transition-duration: 300ms;
 }
 
-.noise {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    /* background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGZpbHRlciBpZD0ibm9pc2UiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbCIgbnVtT2N0YXZlcz0iMTAwIiBiYXNlRnJlcXVlbmN5PSIwLjgiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIGZpbGw9IndoaXRlIiBmaWx0ZXI9InVybCgjbm9pc2UpIi8+PC9zdmc+"); */
-    background-image: url('./assets/images/noise.png');
-    background-repeat: repeat;
-    background-size: 200px 200px;
-    mix-blend-mode: overlay;
-    /* animation: noise 1s steps(8, end) infinite; */
-    z-index: 1;
-}
-
-@keyframes noise {
-
-    0%,
-    100% {
-        transform: translate(0, 0);
-    }
-
-    10% {
-        transform: translate(-5%, -10%);
-    }
-
-    20% {
-        transform: translate(-15%, 5%);
-    }
-
-    30% {
-        transform: translate(7%, -25%);
-    }
-
-    40% {
-        transform: translate(-5%, 25%);
-    }
-
-    50% {
-        transform: translate(-15%, 10%);
-    }
-
-    60% {
-        transform: translate(15%, 0%);
-    }
-
-    70% {
-        transform: translate(0%, 15%);
-    }
-
-    80% {
-        transform: translate(3%, 35%);
-    }
-
-    90% {
-        transform: translate(-10%, 10%);
+@layer components {
+    .noise {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: url('./assets/images/noise.png');
+        background-repeat: repeat;
+        background-size: 200px 200px;
+        mix-blend-mode: overlay;
     }
 }
-
 
 .hero-scan-slit {
     clip-path: inset(0 100% 0 0);
-    animation: hero-scan-slit 9.5s cubic-bezier(0.45, 0, 0.25, 1) 2.8s infinite;
+    animation: hero-scan-slit 9s cubic-bezier(0.45, 0, 0.25, 1) 2.2s infinite;
     will-change: clip-path;
 }
 
 @keyframes hero-scan-slit {
     0%,
-    24% {
+    26% {
         clip-path: inset(0 100% 0 0%);
     }
 
-    30% {
+    32% {
         clip-path: inset(0 84% 0 0%);
     }
 

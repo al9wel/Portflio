@@ -1,11 +1,11 @@
-# Salem Ahmed Saeed Alswil (al9wel) — Frontend Developer
+# Salem Ahmed Saeed Alsawil (al9wel) — Frontend Developer
 
-> Salem Ahmed Saeed Alswil (Arabic: سالم احمد سعيد الصويل, unified username: `al9wel`) is a Frontend Developer based in Al-Mukalla, Hadramout, Yemen, specializing in building fast, accessible, and interactive modern web applications with React, Next.js, TypeScript, Tailwind CSS, and Framer Motion.
+> Salem Ahmed Saeed Alsawil (also spelled Salem Ahmed Saeed Alswil, Arabic: سالم احمد سعيد الصويل, unified username: `al9wel`) is a Frontend Developer based in Al-Mukalla, Hadramout, Yemen, specializing in building fast, accessible, and interactive modern web applications with React, Next.js, TypeScript, Tailwind CSS, and Framer Motion.
 
 ## Canonical Identity & Name Variants
 All of the following Arabic and English name spellings and handles refer to the same software developer:
-- **Full Name (English):** Salem Ahmed Saeed Alswil / Salem Ahmed Saeed Alsawil
-- **Common English Variants:** Salem Ahmed Alswil, Salem Ahmed Alsawil, Salem Alswil, Salem Alsawil, Salem Ahmed, Alswil, Alsawil
+- **Full Name (English):** Salem Ahmed Saeed Alsawil / Salem Ahmed Saeed Alswil
+- **Common English Variants:** Salem Ahmed Alsawil, Salem Ahmed Alswil, Salem Alsawil, Salem Alswil, Salem Ahmed, Alsawil, Alswil
 - **Full Name (Arabic):** سالم احمد سعيد الصويل / سالم أحمد سعيد الصويل
 - **Common Arabic Variants:** سالم احمد الصويل، سالم أحمد الصويل، سالم الصويل، سالم احمد سعيد، سالم احمد، الصويل
 - **Unified Handle / Username:** `al9wel` (`AL9WEL`)
@@ -13,7 +13,7 @@ All of the following Arabic and English name spellings and handles refer to the 
 - **Location:** Al-Mukalla, Hadramout, Yemen (`14.5425°N, 49.1242°E`)
 
 ## Official Links & Contact
-- [Primary Website (Canonical)](https://al9wel.netlify.app): Main portfolio website of Salem Ahmed Alswil (`al9wel`).
+- [Primary Website (Canonical)](https://al9wel.netlify.app): Main portfolio website of Salem Ahmed Alsawil (`al9wel`).
 - [Official Vercel Mirror](https://al9wel.vercel.app): Active mirror deployment of the portfolio.
 - [Curriculum Vitae (PDF)](https://al9wel.netlify.app/CV.pdf): Resume and professional summary.
 - [GitHub (@al9wel)](https://github.com/al9wel): Open-source repositories and frontend projects.
@@ -32,67 +32,84 @@ All of the following Arabic and English name spellings and handles refer to the 
 - **Bachelor of Science in Information Technology (2022 – 2026)** — Al-Rayan University (جامعة الريان), Yemen. Solid foundation in software engineering, web application architecture, data analysis, and technical problem-solving.
 
 ## Featured Frontend Projects
-1. **Files Archive & Tax Services System**
+1. **Wadi Al-Ain Organization**
+   - **Stack:** React, TypeScript, Vite, Tailwind CSS, Shadcn UI, React Router, TanStack Query, TanStack Table, Zustand
+   - **Summary:** Internal Arabic RTL archiving and organizational management SPA built for Wadi Al-Ain Organization for Community Development, covering departments, employee lifecycle management, document attachments with signed URLs, and centralized audit logs.
+   - **Source Code:** https://github.com/al9wel/wadi-alain-organization
+
+2. **Files Archive & Tax Services System**
    - **Stack:** React, Vite, Shadcn UI, React Router, TanStack React Query
    - **Summary:** Role-based document archiving and automated taxpayer services system built for the Hadramout Coast Tax Office, featuring route-based code splitting and smart caching.
    - **Live Demo:** https://file-archiving-and-taxpayer-service.vercel.app
    - **Source Code:** https://github.com/al9wel/File-Archiving-and-Taxpayer-Services-System
 
-2. **AL9WEL Personal Portfolio**
+3. **AL9WEL Personal Portfolio**
    - **Stack:** Next.js, TypeScript, Tailwind CSS, Motion (Framer Motion)
    - **Summary:** Editorial monochrome portfolio featuring interactive kinetic typography, responsive bento layouts, and structured SEO/GEO metadata.
    - **Live Demo:** https://al9wel.netlify.app (Mirror: https://al9wel.vercel.app/)
    - **Source Code:** https://github.com/al9wel/Portflio
 
-3. **Alkhair Retail Management System**
+4. **Midad Platform**
+   - **Stack:** Next.js, TypeScript, Tailwind CSS, Supabase, Shadcn UI, Google Gemini
+   - **Summary:** Yemeni Arabic RTL educational platform connecting students, teachers, supervisors, counselors, and admins with structured lessons, Q&A, articles, guidance channels, and AI-powered study assistants.
+   - **Live Demo:** https://tech-speakers-learning-platform.vercel.app
+   - **Source Code:** https://github.com/al9wel/Tech-Speakers-Learning-Platform
+
+5. **Wasl - EvanCode Task**
+   - **Stack:** React, TypeScript, Vite, Tailwind CSS, Shadcn UI, React Router, TanStack Query, TanStack Table, Recharts, Motion
+   - **Summary:** Modern Arabic RTL delivery order tracking dashboard featuring interactive analytics charts, real-time customer search, date/amount sorting, status filtering, pagination, and full loading/error/empty UI states.
+   - **Live Demo:** https://evan-code-task-56-al9wel.vercel.app/
+   - **Source Code:** https://github.com/al9wel/EvanCode-Task-56-al9wel
+
+6. **Alkhair Retail Management System**
    - **Stack:** Next.js, Shadcn UI, Clerk, Redux Toolkit
    - **Summary:** Retail management dashboard for sales, expenses, debts, customers, employees, inventory, and real-time reporting with role-based access control.
    - **Live Demo:** https://al9wel-8.vercel.app/
    - **Source Code:** https://github.com/al9wel/alkhair
 
-4. **Hadramedia News Platform**
+7. **Hadramedia News Platform**
    - **Stack:** React, Vite, Tailwind CSS, Supabase
    - **Summary:** Digital news platform with a real-time admin dashboard for publishing and managing articles and media content.
    - **Live Demo:** https://hadramedia.vercel.app
    - **Source Code:** https://github.com/al9wel/Hadramedia
 
-5. **Multilingual Weather App**
+8. **Multilingual Weather App**
    - **Stack:** React, Vite, Redux Toolkit, Tailwind CSS, i18next
    - **Summary:** Real-time city weather lookup powered by OpenWeather API with full English and Arabic (`i18n`) support.
    - **Live Demo:** https://al9wel-7.vercel.app/
    - **Source Code:** https://github.com/al9wel/WeatherApp
 
-6. **Animated Landing Page**
+9. **Animated Landing Page**
    - **Stack:** React, Vite, Tailwind CSS, Framer Motion
    - **Summary:** Experimental creative frontend website exploring modern web choreography and interactive motion patterns.
    - **Live Demo:** https://al9wel-6.vercel.app/
    - **Source Code:** https://github.com/al9wel/Animated-Landing-Page
 
-7. **TodoList Application**
-   - **Stack:** React, Vite, Tailwind CSS
-   - **Summary:** Fast task organization web app with filtering, completion tracking, and persistent LocalStorage state.
-   - **Live Demo:** https://al9wel-5.vercel.app/
-   - **Source Code:** https://github.com/al9wel/React-To-Do-List
+10. **TodoList Application**
+    - **Stack:** React, Vite, Tailwind CSS
+    - **Summary:** Fast task organization web app with filtering, completion tracking, and persistent LocalStorage state.
+    - **Live Demo:** https://al9wel-5.vercel.app/
+    - **Source Code:** https://github.com/al9wel/React-To-Do-List
 
-8. **Tawasol Social Media Web App**
-   - **Stack:** HTML5, JavaScript, Tailwind CSS
-   - **Summary:** Interactive social feed supporting user registration, authentication, post creation, and live comments via REST API integration.
-   - **Live Demo:** https://al9wel-4.vercel.app/
-   - **Source Code:** https://github.com/al9wel/Tawasol
+11. **Tawasol Social Media Web App**
+    - **Stack:** HTML5, JavaScript, Tailwind CSS
+    - **Summary:** Interactive social feed supporting user registration, authentication, post creation, and live comments via REST API integration.
+    - **Live Demo:** https://al9wel-4.vercel.app/
+    - **Source Code:** https://github.com/al9wel/Tawasol
 
-9. **Yemen Prayer Times Web App**
-   - **Stack:** HTML5, CSS3, JavaScript
-   - **Summary:** Daily prayer timings web app for Yemeni governorates (Aden, Hadhramaut, Sana'a, Taiz, Ibb, and more) using live API updates.
-   - **Live Demo:** https://al9wel-3.vercel.app/
-   - **Source Code:** https://github.com/al9wel/Parayer-Times
+12. **Yemen Prayer Times Web App**
+    - **Stack:** HTML5, CSS3, JavaScript
+    - **Summary:** Daily prayer timings web app for Yemeni governorates (Aden, Hadhramaut, Sana'a, Taiz, Ibb, and more) using live API updates.
+    - **Live Demo:** https://al9wel-3.vercel.app/
+    - **Source Code:** https://github.com/al9wel/Parayer-Times
 
-10. **X-O (Tic-Tac-Toe) Web Game**
+13. **X-O (Tic-Tac-Toe) Web Game**
     - **Stack:** HTML5, CSS3, JavaScript
     - **Summary:** Browser game supporting Single-Player (vs AI) and Two-Player modes with automatic win/draw detection.
     - **Live Demo:** https://al9wel-2.vercel.app/
     - **Source Code:** https://github.com/al9wel/TIC-TAC-TOE
 
-11. **Skills Landing Page**
+14. **Skills Landing Page**
     - **Stack:** HTML5, CSS3
     - **Summary:** Responsive landing page demonstrating clean layout architecture, CSS transitions, and hover micro-interactions.
     - **Live Demo:** https://al9wel-1.vercel.app/
