@@ -46,8 +46,6 @@ export const PERSON_ALTERNATE_NAMES = [
 export const SOCIAL_PROFILES = [
   "https://github.com/al9wel",
   "https://www.linkedin.com/in/al9wel/",
-  "https://twitter.com/al9wel1",
-  "https://x.com/al9wel1",
   "https://wa.me/967736584524",
   PRIMARY_SITE_URL,
   SECONDARY_SITE_URL,
@@ -179,7 +177,8 @@ export const structuredDataGraph = {
       address: {
         "@type": "PostalAddress",
         addressCountry: "YE",
-        addressLocality: "Aden",
+        addressRegion: "Hadramout",
+        addressLocality: "Al-Mukalla",
       },
       alumniOf: {
         "@type": "CollegeOrUniversity",

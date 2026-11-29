@@ -1,6 +1,6 @@
 # Salem Ahmed Saeed Alswil (al9wel) — Frontend Developer
 
-> Salem Ahmed Saeed Alswil (Arabic: سالم احمد سعيد الصويل, unified username: `al9wel`) is a Frontend Developer based in Aden, Yemen, specializing in building fast, accessible, and interactive modern web applications with React, Next.js, TypeScript, Tailwind CSS, and Framer Motion.
+> Salem Ahmed Saeed Alswil (Arabic: سالم احمد سعيد الصويل, unified username: `al9wel`) is a Frontend Developer based in Al-Mukalla, Hadramout, Yemen, specializing in building fast, accessible, and interactive modern web applications with React, Next.js, TypeScript, Tailwind CSS, and Framer Motion.
 
 ## Canonical Identity & Name Variants
 All of the following Arabic and English name spellings and handles refer to the same software developer:
@@ -10,7 +10,7 @@ All of the following Arabic and English name spellings and handles refer to the 
 - **Common Arabic Variants:** سالم احمد الصويل، سالم أحمد الصويل، سالم الصويل، سالم احمد سعيد، سالم احمد، الصويل
 - **Unified Handle / Username:** `al9wel` (`AL9WEL`)
 - **Primary Specialization:** Frontend Developer (مطور واجهات أمامية)
-- **Location:** Aden, Yemen (`12.7855°N, 45.0187°E`)
+- **Location:** Al-Mukalla, Hadramout, Yemen (`14.5425°N, 49.1242°E`)
 
 ## Official Links & Contact
 - [Primary Website (Canonical)](https://al9wel.netlify.app): Main portfolio website of Salem Ahmed Alswil (`al9wel`).
@@ -18,8 +18,7 @@ All of the following Arabic and English name spellings and handles refer to the 
 - [Curriculum Vitae (PDF)](https://al9wel.netlify.app/CV.pdf): Resume and professional summary.
 - [GitHub (@al9wel)](https://github.com/al9wel): Open-source repositories and frontend projects.
 - [LinkedIn (al9wel)](https://www.linkedin.com/in/al9wel/): Professional profile and career updates.
-- [X / Twitter (@al9wel1)](https://x.com/al9wel1): Developer updates and social profile.
-- **Email:** sa.al9wel@gmail.com
+- **Email (Gmail):** sa.al9wel@gmail.com
 - **WhatsApp / Phone:** +967736584524 (https://wa.me/967736584524)
 
 ## Technical Specialization & Stack

@@ -83,8 +83,6 @@ export const metadata: Metadata = {
     title: "Salem Ahmed Alswil (al9wel) | Frontend Developer",
     description:
       "Salem Ahmed Saeed Alswil (al9wel) — Frontend Developer specializing in React, Next.js, TypeScript, and modern web applications.",
-    creator: "@al9wel1",
-    site: "@al9wel1",
     images: [
       {
         url: "/portflio.png",

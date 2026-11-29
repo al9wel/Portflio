@@ -23,10 +23,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="geo.region" content="YE" />
-        <meta name="geo.placename" content="Aden" />
-        <meta name="geo.position" content="12.7855;45.0187" />
-        <meta name="ICBM" content="12.7855,45.0187" />
+        <meta name="geo.region" content="YE-HD" />
+        <meta name="geo.placename" content="Al-Mukalla, Hadramout" />
+        <meta name="geo.position" content="14.5425;49.1242" />
+        <meta name="ICBM" content="14.5425, 49.1242" />
         <link
           rel="alternate"
           type="text/plain"

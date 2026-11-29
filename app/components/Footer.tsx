@@ -18,7 +18,7 @@ const Footer = () => {
             dir="rtl"
             className="font-sans text-xs text-color1/55 tracking-normal"
           >
-            سالم احمد سعيد الصويل (الصويل) — مطور واجهات أمامية · عدن، اليمن
+            سالم احمد سعيد الصويل (الصويل) — مطور واجهات أمامية · المكلا، حضرموت، اليمن
           </p>
         </div>
 
@@ -45,13 +45,20 @@ const Footer = () => {
             LinkedIn
           </Link>
           <Link
-            href="https://x.com/al9wel1"
+            href="https://wa.me/967736584524"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Salem Ahmed Alswil (@al9wel1) on X"
+            aria-label="Chat with Salem Ahmed Alswil (al9wel) on WhatsApp"
             className="transition-colors duration-200 hover:text-color2"
           >
-            X
+            WhatsApp
+          </Link>
+          <Link
+            href="mailto:sa.al9wel@gmail.com"
+            aria-label="Email Salem Ahmed Alswil at sa.al9wel@gmail.com"
+            className="transition-colors duration-200 hover:text-color2"
+          >
+            Gmail
           </Link>
           <Link
             href="/CV.pdf"
@@ -72,7 +79,7 @@ const Footer = () => {
 
       <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-color1/10 pt-4 text-[10px] font-mono uppercase tracking-[0.2em] text-color1/40 sm:flex-row">
         <span>© {currentYear} AL9WEL. ALL RIGHTS RESERVED.</span>
-        <span>ADEN, YEMEN · 12.7855°N 45.0187°E</span>
+        <span>AL-MUKALLA, HADRAMOUT, YEMEN · 14.5425°N 49.1242°E</span>
       </div>
     </footer>
   );
