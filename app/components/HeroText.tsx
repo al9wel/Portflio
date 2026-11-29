@@ -37,7 +37,7 @@ const HeroText = () => {
 
     return (
         <h1
-            aria-label="Frontend Developer"
+            aria-label="Frontend Developer — Salem Ahmed Alswil (al9wel)"
             className={`uppercase mt-2 md:mt-0 ${oswald.className} text-center flex flex-col justify-center items-center text-color1 leading-[0.95]`}
         >
             <span
@@ -50,7 +50,7 @@ const HeroText = () => {
                     stiffness: 120,
                     damping: 18,
                 })}
-            </span>
+            </span>{" "}
             <span
                 aria-hidden="true"
                 className="flex flex-col md:hidden text-[3.5rem] sm:text-[5.25rem] tracking-[0.06em] gap-0.5"
@@ -60,7 +60,7 @@ const HeroText = () => {
                         duration: 0.95,
                         ease: [0.23, 1, 0.32, 1],
                     })}
-                </span>
+                </span>{" "}
                 <span className="flex justify-center">
                     {renderLetters(wordsSmall2, {
                         duration: 1.05,

@@ -1,4 +1,39 @@
+# Robots & Generative AI Crawler Policy — Salem Ahmed Alswil (al9wel)
+# Primary Canonical Domain: https://al9wel.netlify.app
+# Official Vercel Mirror:   https://al9wel.vercel.app
+# LLM Profile Summary:      https://al9wel.netlify.app/llms.txt
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://al9wel.netlify.app/sitemap.xml

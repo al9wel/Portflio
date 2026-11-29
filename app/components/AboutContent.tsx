@@ -13,11 +13,11 @@ const oswald = Oswald({
 const techLogos = [
     { node: <SiTailwindcss color="#2d2d29" />, title: "Tailwind CSS", href: "https://tailwindcss.com" },
     { node: <SiTypescript color="#2d2d29" />, title: "TypeScript", href: "https://www.typescriptlang.org" },
-    { node: <SiRedux color="#2d2d29" />, title: "Redux", href: "https://redux-toolkit.js.org" },
-    { node: <SiExpress color="#2d2d29" />, title: "Express", href: "https://expressjs.com" },
-    { node: <SiMongodb color="#2d2d29" />, title: "Express", href: "https://www.mongodb.com" },
-    { node: <SiLaravel color="#2d2d29" />, title: "Express", href: "https://laravel.com" },
-    { node: <SiFlutter color="#2d2d29" />, title: "Express", href: "https://flutter.dev" },
+    { node: <SiRedux color="#2d2d29" />, title: "Redux Toolkit", href: "https://redux-toolkit.js.org" },
+    { node: <SiExpress color="#2d2d29" />, title: "Express.js", href: "https://expressjs.com" },
+    { node: <SiMongodb color="#2d2d29" />, title: "MongoDB", href: "https://www.mongodb.com" },
+    { node: <SiLaravel color="#2d2d29" />, title: "Laravel", href: "https://laravel.com" },
+    { node: <SiFlutter color="#2d2d29" />, title: "Flutter", href: "https://flutter.dev" },
 ];
 interface ComponentProps {
     animationValues: {
@@ -49,7 +49,7 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                     <div className="noise opacity-20"></div>
                     <Image
                         src={al9wel}
-                        alt="al9wel"
+                        alt="Salem Ahmed Saeed Alswil (al9wel) — Frontend Developer"
                         fill
                         className=" object-cover object-top scale-98 grayscale-90 hover:grayscale-60 duration-300 cursor-crosshair rounded-br-[120px]"
                     />
@@ -61,16 +61,16 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                     className="hover:translate-y-[-6px] duration-300 bg-color8 h-75 sm:h-65 col-span-5 md:col-span-2 md:h-118 lg:h-82 xl:h-71  rounded-tl-[30px] p-2 pr-1 text-black/80 rounded-sm relative">
                     <div className="noise opacity-30"></div>
                     <div className="flex justify-between items-center">
-                        <h1 className={`uppercase ${oswald.className} tracking-widest text-4xl `}>Education</h1>
+                        <h3 className={`uppercase ${oswald.className} tracking-widest text-4xl `}>Education</h3>
                         <div className="flex justify-center items-center flex-col md:flex-row gap-2">
                             <div className="rounded-full w-3 h-3 border-2 border-black/70"></div>
                             <div className="rounded-full w-3 h-3 bg-black/70"></div>
                         </div>
                     </div>
                     <div className="mt-2 sm:mt-4"><span className=" p-1 border text-[12px] sm:text-[16px] border-black/80 rounded-full">2022 - 2026</span></div>
-                    <h2 className="md:text-xl mt-2 sm:mt-4 font-extrabold">Alryan Universty</h2>
+                    <h4 className="md:text-xl mt-2 sm:mt-4 font-extrabold">Al-Rayan University</h4>
                     <p className="text-sm mt-1 ">Information Technology</p>
-                    <p className="text-sm mt-4">Holder of Bechlor&apos;s degree in IT,equipped with a solid foundation in software development,data analysis, and technical problem-solving.<span className="hidden lg:block">Proficient in applying theoretical concepts to real-world projects.</span></p>
+                    <p className="text-sm mt-4">Holder of a Bachelor&apos;s degree in IT, equipped with a solid foundation in software development, data analysis, and technical problem-solving. <span className="hidden lg:block">Proficient in applying theoretical concepts to real-world projects.</span></p>
                 </motion.div>
                 <div className="col-span-7 md:col-span-2 relative">
                     <div className="noise opacity-30"></div>
@@ -80,7 +80,7 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                         transition={{ duration: 2, ease: [0.23, 1, 0.32, 1], }}
                         className="hover:translate-y-[-6px] duration-300 bg-color8 h- md:h-92 lg:h-55 xl:h-50 p-2 text-black/80 rounded-tr-[30px] rounded-sm">
                         <div className="flex justify-between items-center">
-                            <h1 className={`uppercase ${oswald.className} tracking-widest text-4xl `}>Skills</h1>
+                            <h3 className={`uppercase ${oswald.className} tracking-widest text-4xl `}>Skills</h3>
                             <div className="flex xl:hidden justify-center items-center flex-col mr-6 gap-2">
                                 <div className="rounded-full w-3 h-3 border-2 border-black/70"></div>
                                 <div className="rounded-full w-3 h-3 bg-black/70"></div>
@@ -91,8 +91,8 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                                 {/* <Image src={js} alt="js" width={40} height={40} /> */}
                                 <SiJavascript color="#FDD835" className="bg-black/60  rounded-md p-[2px]" size={40} />
                                 <div className="flex justify-center items-center flex-col">
-                                    <h1 className="text-[16px] sm:text-xl uppercase">JS</h1>
-                                    <div className="flex justify-center items-center gap-2">
+                                    <span className="text-[16px] sm:text-xl uppercase">JS</span>
+                                    <div aria-hidden="true" className="flex justify-center items-center gap-2">
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
@@ -105,8 +105,8 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                                 {/* <Image src={react} alt="react" width={40} height={40} /> */}
                                 <SiReact color="#397fc5" className="bg-white/50 border-2 border-black/70  rounded-md p-[2px]" size={40} />
                                 <div className="flex justify-center items-center flex-col">
-                                    <h1 className="text-[16px] sm:text-xl uppercase">react</h1>
-                                    <div className="flex justify-center items-center gap-2">
+                                    <span className="text-[16px] sm:text-xl uppercase">react</span>
+                                    <div aria-hidden="true" className="flex justify-center items-center gap-2">
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
@@ -119,8 +119,8 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                                 <SiNextdotjs className="bg-white/50 border-2 border-black/70  rounded-md p-[2px]" size={40} />
                                 {/* <Image src={next} alt="next" width={35} height={35} /> */}
                                 <div className="flex justify-center items-center flex-col">
-                                    <h1 className="text-[16px] sm:text-xl uppercase">next.js</h1>
-                                    <div className="flex justify-center items-center gap-2">
+                                    <span className="text-[16px] sm:text-xl uppercase">next.js</span>
+                                    <div aria-hidden="true" className="flex justify-center items-center gap-2">
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
@@ -133,8 +133,8 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                                 <SiNodedotjs color="#5fa014" className="bg-white/50 border-2 border-black/70  rounded-md p-[2px]" size={40} />
                                 {/* <Image src={node} alt="node" width={40} height={40} /> */}
                                 <div className="flex justify-center items-center flex-col">
-                                    <h1 className="text-[16px] sm:text-xl uppercase">Node.js</h1>
-                                    <div className="flex justify-center items-center gap-2">
+                                    <span className="text-[16px] sm:text-xl uppercase">Node.js</span>
+                                    <div aria-hidden="true" className="flex justify-center items-center gap-2">
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
@@ -147,8 +147,8 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                                 {/* <Image src={git} alt="git" width={40} height={40} /> */}
                                 <SiGit color="#d53526" className="bg-white/50 border-2 border-black/70  rounded-md p-[2px]" size={40} />
                                 <div className="flex justify-center items-center flex-col">
-                                    <h1 className="text-[16px] sm:text-xl uppercase">git</h1>
-                                    <div className="flex justify-center items-center gap-2">
+                                    <span className="text-[16px] sm:text-xl uppercase">git</span>
+                                    <div aria-hidden="true" className="flex justify-center items-center gap-2">
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
@@ -161,8 +161,8 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                                 {/* <Image src={githup} alt="githup" width={40} height={40} /> */}
                                 <SiGithub className="bg-white/50 border-2 border-black/70  rounded-md p-[2px]" size={40} />
                                 <div className="flex justify-center items-center flex-col">
-                                    <h1 className="text-[16px] sm:text-xl uppercase">githup</h1>
-                                    <div className="flex justify-center items-center gap-2">
+                                    <span className="text-[16px] sm:text-xl uppercase">github</span>
+                                    <div aria-hidden="true" className="flex justify-center items-center gap-2">
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
                                         <Star size={15} fill="orange" />
@@ -206,7 +206,7 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                             scaleOnHover
                             fadeOut
                             fadeOutColor="#b2b687"
-                            ariaLabel="Technology partners"
+                            ariaLabel="Frontend and backend technologies"
                         />
                     </motion.div>
                 </div>
@@ -219,14 +219,14 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                     className="hover:translate-y-[-6px] duration-300 bg-color8 md:bg-color9 text-black/80 p-2 rounded-sm rounded-bl-[30px] relative col-span-7 md:col-span-4">
                     <div className="noise opacity-30"></div>
                     <div className="flex justify-between items-center">
-                        <h1 className={`uppercase ${oswald.className} tracking-widest text-4xl `}>About me</h1>
+                        <h3 className={`uppercase ${oswald.className} tracking-widest text-4xl `}>About me</h3>
                         <div className="flex justify-center items-center gap-2 flex-col">
                             <div className="rounded-full w-3 h-3 border-2 border-black/70"></div>
                             <div className="rounded-full w-3 h-3 bg-black/70"></div>
                         </div>
                     </div>
-                    <p className="text-sm p-2 hidden md:block">web developer with a degree in Information Technology and hands-on experience building resposive, dynamic web applications. <br></br> Skilled in modren web technologies including React, Next.js, and JavaScrpit with backend understanding using Node.js and Express.<br></br> Passionate about creating clean UI, efficent code, and continuous leraning. </p>
-                    <p className="text-sm p-2 md:hidden">web developer with a degree in Information Technology and hands-on experience building resposive, dynamic web applications. <br></br> Passionate about creating clean UI, efficent code, and continuous leraning. </p>
+                    <p className="text-sm p-2 hidden md:block">I&apos;m Salem Ahmed Saeed Alswil (al9wel), a Frontend Developer with an Information Technology degree and hands-on experience building responsive, dynamic web applications.<br />Skilled in modern web technologies including React, Next.js, TypeScript, and JavaScript with backend integration using Node.js and Express.<br />Passionate about crafting clean UI, efficient code, and continuous learning.</p>
+                    <p className="text-sm p-2 md:hidden">I&apos;m Salem Ahmed Saeed Alswil (al9wel), a Frontend Developer with an Information Technology degree and hands-on experience building responsive, dynamic web applications.<br />Passionate about crafting clean UI, efficient code, and continuous learning.</p>
                 </motion.div>
                 <motion.div
                     initial={animation.initial6}
@@ -234,31 +234,31 @@ const AboutContent = ({ animationValues }: ComponentProps) => {
                     transition={{ duration: 2, ease: [0.23, 1, 0.32, 1], }}
                     className="hover:translate-y-[-6px] duration-300 bg-[#b2b687] md:bg-color8 text-black/80 h-fit p-2 rounded-sm rounded-tr-[30px] relative col-span-7 md:col-span-3">
                     <div className="noise opacity-30"></div>
-                    <h1 className={`uppercase ${oswald.className} tracking-widest text-4xl `}>Socials</h1>
+                    <h3 className={`uppercase ${oswald.className} tracking-widest text-4xl `}>Socials</h3>
                     <div className="flex flex-wrap gap-6 mt-2">
                         <div>
-                            <Link href={"mailto:sa.al9wel@gmail.com"} className=" hover:bg-black/80 hover:text-color8 p-[2px] rounded-md duration-300 socials flex justify-start items-center gap-2 mb-2">
+                            <Link href={"mailto:sa.al9wel@gmail.com"} aria-label="Email Salem Ahmed Alswil at sa.al9wel@gmail.com" className=" hover:bg-black/80 hover:text-color8 p-[2px] rounded-md duration-300 socials flex justify-start items-center gap-2 mb-2">
                                 <div className="p-[3px] text-color8 bg-black/70 rounded-md"><SiGmail size={20} /></div>
                                 <p>Gmail</p>
                             </Link>
-                            <Link href={"https://wa.me/+967736584524"} className="hover:bg-black/80 hover:text-color8 p-[2px] rounded-md duration-300 socials flex justify-start items-center gap-2">
+                            <Link href={"https://wa.me/+967736584524"} target="_blank" rel="noopener noreferrer" aria-label="Chat with Salem Alswil (al9wel) on WhatsApp" className="hover:bg-black/80 hover:text-color8 p-[2px] rounded-md duration-300 socials flex justify-start items-center gap-2">
                                 <div className="p-[3px] text-color8 bg-black/70 rounded-md"><SiWhatsapp size={20} /></div>
                                 <p>Whatsapp</p>
                             </Link>
                         </div>
                         <div>
-                            <Link href={"https://github.com/al9wel"} className="hover:bg-black/80 hover:text-color8 p-[2px] rounded-md duration-300 socials flex justify-start items-center gap-2 mb-2 ">
+                            <Link href={"https://github.com/al9wel"} target="_blank" rel="noopener noreferrer" aria-label="Salem Ahmed Alswil (@al9wel) on GitHub" className="hover:bg-black/80 hover:text-color8 p-[2px] rounded-md duration-300 socials flex justify-start items-center gap-2 mb-2 ">
                                 <div className="p-[3px] text-color8 bg-black/70 rounded-md"><SiGithub size={20} /></div>
-                                <p>Githup</p>
+                                <p>GitHub</p>
                             </Link>
-                            <Link href={"https://linkedin.com/in/al9wel"} className="hover:bg-black/80 hover:text-color8 p-[2px] rounded-md duration-300 socials flex justify-start items-center gap-2">
+                            <Link href={"https://www.linkedin.com/in/al9wel/"} target="_blank" rel="noopener noreferrer" aria-label="Salem Ahmed Alswil (al9wel) on LinkedIn" className="hover:bg-black/80 hover:text-color8 p-[2px] rounded-md duration-300 socials flex justify-start items-center gap-2">
                                 <div className="p-[3px] text-color8 bg-black/70 rounded-md"><SiLinkedin size={20} /></div>
-                                <p>Linked in</p>
+                                <p>LinkedIn</p>
                             </Link>
                         </div>
-                        <Link href={"/CV.pdf"} className="bg-black/80  justify-center items-center mt-0 md:mt-2 lg:self-start hidden sm:flex  rounded-md p-2 text-color8 hover:text-white cursor-pointer hover:bg-black/90 duration-300">Downlad CV</Link>
+                        <Link href={"/CV.pdf"} aria-label="Download Salem Ahmed Alswil CV (PDF)" className="bg-black/80  justify-center items-center mt-0 md:mt-2 lg:self-start hidden sm:flex  rounded-md p-2 text-color8 hover:text-white cursor-pointer hover:bg-black/90 duration-300">Download CV</Link>
                     </div>
-                    <Link href={"/CV.pdf"} className="bg-black/80  justify-center items-center mt-4 md:mt-2 lg:self-start flex sm:hidden w-fit  rounded-md p-2 text-color8 hover:text-white cursor-pointer hover:bg-black/90 duration-300">Downlad CV</Link>
+                    <Link href={"/CV.pdf"} aria-label="Download Salem Ahmed Alswil CV (PDF)" className="bg-black/80  justify-center items-center mt-4 md:mt-2 lg:self-start flex sm:hidden w-fit  rounded-md p-2 text-color8 hover:text-white cursor-pointer hover:bg-black/90 duration-300">Download CV</Link>
                     <div className="flex justify-end items-end gap-2">
                         <div className="rounded-full w-3 h-3 border-2 border-black/70"></div>
                         <div className="rounded-full w-3 h-3 bg-black/70"></div>

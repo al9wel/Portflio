@@ -7,8 +7,6 @@ import { StaticImageData } from 'next/image'
 import Link from 'next/link';
 import { SiGithub } from 'react-icons/si';
 import { BiWorld } from 'react-icons/bi';
-import { GiWorld } from 'react-icons/gi';
-import { MdPreview } from 'react-icons/md';
 type ComponentProps = {
     title: string,
     tech: React.ReactNode[],
@@ -37,7 +35,7 @@ const ProjectCard = ({ title, tech, color, description, features, githup, previe
                         transition={{ duration: 2, ease: [0.23, 1, 0.32, 1], }}
                         className=" bg-color9/20 text-xl ">
                         <div className="noise opacity-5"></div>
-                        <motion.h1
+                        <motion.h3
                             initial={{
                                 clipPath: "inset(0 100% 0 0)",
                             }}
@@ -47,7 +45,7 @@ const ProjectCard = ({ title, tech, color, description, features, githup, previe
                             transition={{ duration: 3, ease: [0.23, 1, 0.32, 1], }}
                             className={`text-color1 ${color}  px-1 uppercase mt-2 `}>
                             {title}
-                        </motion.h1>
+                        </motion.h3>
                     </motion.div>
                     <motion.div
                         initial={{
@@ -89,6 +87,7 @@ const ProjectCard = ({ title, tech, color, description, features, githup, previe
                         transition={{ duration: 2, ease: [0.23, 1, 0.32, 1], }}
                         whileHover="hover"
                         onClick={() => setOpen(true)}
+                        aria-label={`See more details about ${title}`}
                         className="flex items-center justify-center gap-2 cursor-pointer "
                     >
                         <motion.div
@@ -129,11 +128,11 @@ const ProjectCard = ({ title, tech, color, description, features, githup, previe
                         // onClick={() => setOpen(true)}
                         className="flex  -mt-7 sm:-mt-0 flex-col sm:flex-row items-center justify-center gap-2 cursor-pointer "
                     >
-                        <Link href={githup} className="bg-color8/70 text-black/70 hover:bg-color2 p-[2px] hover:scale-95 p-[2px] rounded-md duration-300 socials flex justify-center items-center gap-2 ">
+                        <Link href={githup} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} source code on GitHub`} className="bg-color8/70 text-black/70 hover:bg-color2 p-[2px] hover:scale-95 rounded-md duration-300 socials flex justify-center items-center gap-2 ">
                             <div className="p-[3px] rounded-md"><SiGithub size={20} /></div>
-                            <p>Githup</p>
+                            <p>GitHub</p>
                         </Link>
-                        <Link href={preview} className="bg-color8/70 text-black/70 hover:bg-color2 p-[2px] hover:scale-95 rounded-md duration-300 socials flex justify-center items-center gap-0.5 ">
+                        <Link href={preview} target="_blank" rel="noopener noreferrer" aria-label={`Open live preview of ${title}`} className="bg-color8/70 text-black/70 hover:bg-color2 p-[2px] hover:scale-95 rounded-md duration-300 socials flex justify-center items-center gap-0.5 ">
                             <div className="p-[3px] rounded-md"><BiWorld size={20} /></div>
                             <p>Preview</p>
                         </Link>
