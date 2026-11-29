@@ -13,6 +13,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta name="msvalidate.01" content="64A0DC2D9C282F67E60F21D87AB1D37A" />
         <meta name="geo.region" content="YE-HD" />
         <meta name="geo.placename" content="Al-Mukalla, Hadramout" />
         <meta name="geo.position" content="14.5425;49.1242" />
