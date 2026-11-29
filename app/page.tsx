@@ -5,6 +5,7 @@ import About from "./sections/About";
 import NavBar from "./components/NavBar";
 import Projects from "./sections/Projects";
 import Connect from "./sections/Connect";
+import Footer from "./components/Footer";
 const michroma = Michroma({
   weight: ["400"],
 });
@@ -19,6 +20,7 @@ const Home = () => {
         <About />
         <Projects />
         <Connect />
+        <Footer />
       </main>
     </>
   );
