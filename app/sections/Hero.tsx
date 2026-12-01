@@ -1,10 +1,9 @@
 "use client";
 
 import HeroText from "../components/HeroText";
+import HeroPortrait from "../components/HeroPortrait";
 import { motion } from "motion/react";
 import { ArrowBigRight } from "lucide-react";
-import Image from "next/image";
-import heroCutout from "../assets/images/hero-cutout.png";
 
 const Hero = () => {
   return (
@@ -66,49 +65,7 @@ const Hero = () => {
         </div>
 
         <div className="flex justify-center items-end gap-2 md:gap-3.5 md:flex-row-reverse">
-          <div className="relative w-44 h-52 sm:w-50 sm:h-60 md:w-56 md:h-66 lg:w-64 lg:h-72 overflow-hidden pt-2">
-            {/* Subtle monochrome studio backlight for clean tonal depth */}
-            <motion.div
-              aria-hidden="true"
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.45, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 68% 64% at 50% 50%, rgba(233, 231, 209, 0.085) 0%, rgba(233, 231, 209, 0.025) 48%, transparent 76%)",
-              }}
-            />
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 38,
-                scale: 0.95,
-                filter: "blur(14px)",
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                filter: "blur(0px)",
-              }}
-              transition={{
-                delay: 0.32,
-                duration: 1.35,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative w-full h-full cursor-crosshair will-change-[transform,opacity,filter]"
-            >
-              <Image
-                src={heroCutout}
-                alt="Salem Ahmed Saeed Alsawil (al9wel) — Frontend Developer"
-                fill
-                priority
-                sizes="(max-width: 640px) 176px, (max-width: 768px) 200px, 256px"
-                className="object-contain object-bottom grayscale contrast-105 transition-transform duration-500 ease-out hover:scale-[1.02] drop-shadow-[0_10px_26px_rgba(0,0,0,0.8)]"
-              />
-            </motion.div>
-          </div>
+          <HeroPortrait />
 
           <div className="flex justify-end items-start flex-col gap-1 text-color2/70 pb-1">
             <motion.p
