@@ -12,19 +12,20 @@ const HeroText = () => {
     const middleIndex = Math.floor(letters.length / 2);
     return letters.map((char, i) => {
       const distanceFromCenter = Math.abs(i - middleIndex);
-      const delay = 0.08 + distanceFromCenter * 0.055;
+      const delay = distanceFromCenter * 0.07;
       return (
         <motion.span
           key={i}
-          initial={{ opacity: 0, y: -75, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: -160, rotateX: 55, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
           transition={{ ...transition, delay }}
           whileHover={{
-            y: -6,
+            y: -8,
             color: "#d7bd78",
-            transition: { type: "spring", stiffness: 320, damping: 18 },
+            textShadow: "0px 0px 15px #d7bd78",
+            transition: { type: "spring", stiffness: 280 },
           }}
-          className="inline-block mx-[1px] cursor-crosshair"
+          className="inline-block mx-0.5 cursor-crosshair"
         >
           {char === " " ? "\u00A0" : char}
         </motion.span>
@@ -35,33 +36,33 @@ const HeroText = () => {
   return (
     <h1
       aria-label="Frontend Developer — Salem Ahmed Alsawil (al9wel)"
-      className={`uppercase mt-2 md:mt-0 ${oswald.className} text-center flex flex-col justify-center items-center text-color1 leading-[0.95]`}
+      className={`uppercase mt-16 sm:mt-20 lg:mt-8 xl:mt-4 ${oswald.className} text-center flex flex-col justify-center items-center text-color1 leading-[0.98]`}
     >
       <span
         aria-hidden="true"
-        className="hidden md:flex text-[4.8rem] lg:text-[6.8rem] xl:text-[8.8rem] tracking-[0.02em]"
+        className="hidden md:flex text-[4.8rem] lg:text-[6.7rem] xl:text-[9rem]"
       >
         {renderLetters(wordsLarge, {
-          duration: 0.95,
+          duration: 1,
           type: "spring",
-          stiffness: 115,
-          damping: 19,
+          stiffness: 110,
+          damping: 16,
         })}
       </span>{" "}
       <span
         aria-hidden="true"
-        className="flex flex-col md:hidden text-[3.5rem] sm:text-[5.25rem] tracking-[0.06em] gap-0.5"
+        className="flex flex-col md:hidden text-6xl sm:text-8xl tracking-wider sm:tracking-widest gap-0"
       >
         <span className="flex justify-center">
           {renderLetters(wordsSmall1, {
-            duration: 1.0,
-            ease: [0.22, 1, 0.36, 1],
+            duration: 1,
+            ease: [0.23, 1, 0.32, 1],
           })}
         </span>{" "}
         <span className="flex justify-center">
           {renderLetters(wordsSmall2, {
-            duration: 1.15,
-            ease: [0.22, 1, 0.36, 1],
+            duration: 1.2,
+            ease: [0.23, 1, 0.32, 1],
           })}
         </span>
       </span>
