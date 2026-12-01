@@ -2,181 +2,188 @@
 
 import HeroText from "../components/HeroText";
 import HeroArtwork from "../components/HeroArtwork";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 const ROLES = [
-  { label: "/developer", className: "text-color2/85" },
+  { label: "/developer", className: "text-color2/80" },
   { label: "/coder", className: "text-color4/85" },
-  { label: "/designer", className: "text-color2/85" },
+  { label: "/designer", className: "text-color2/80" },
 ] as const;
 
 const Hero = () => {
-  const shouldReduceMotion = useReducedMotion() ?? false;
-
   return (
     <section
       id="home"
-      className="mx-auto flex min-h-[calc(100svh-80px)] max-w-6xl flex-col justify-start pt-10 pb-12 sm:pt-14 md:justify-center md:py-10 px-5 sm:px-6 lg:px-10"
+      className="mx-auto flex min-h-[calc(100svh-80px)] max-w-6xl flex-col justify-center px-4 sm:px-6 lg:px-10 py-6 md:py-10"
     >
-      {/* ACT 1: Asymmetric Swiss Editorial Headline Stage */}
-      <div className="relative w-full">
-        <HeroText />
+      <HeroText />
 
-        {/* Top-right counterpoint: BASED IN YEMEN anchored opposite FRONTEND */}
-        <div className="pointer-events-none absolute top-0.5 right-0 sm:top-1 md:top-2 flex flex-col items-end text-right uppercase">
-          {/* Mobile & small tablet compact 2-line lockup */}
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, x: 12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.38, duration: 0.85, ease: EDITORIAL_EASE }}
-            className="md:hidden text-[9.5px] sm:text-xs text-color1/80 tracking-[0.22em] sm:tracking-[0.34em] leading-relaxed"
-          >
-            based in
-          </motion.p>
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, x: 12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.52, duration: 0.85, ease: EDITORIAL_EASE }}
-            className="md:hidden text-[10.5px] sm:text-xs text-color3 font-extrabold tracking-[0.26em] sm:tracking-[0.38em] leading-relaxed"
-          >
-            yemen
-          </motion.p>
+      {/* Mobile location eyebrow */}
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.45, duration: 0.95, ease: EDITORIAL_EASE }}
+        className="md:hidden mt-6 text-center text-xs sm:text-sm uppercase text-color1/90 tracking-[0.45em] sm:tracking-[0.65em]"
+      >
+        based{" "}
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.68, duration: 0.85, ease: EDITORIAL_EASE }}
+        >
+          in
+        </motion.span>{" "}
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.85, duration: 0.85, ease: EDITORIAL_EASE }}
+          className="text-color3/90 font-extrabold"
+        >
+          yemen
+        </motion.span>
+      </motion.p>
 
-          {/* Desktop 3-line editorial lockup */}
-          <div className="hidden md:flex flex-col items-end gap-1.5 lg:gap-2.5">
-            <motion.p
-              initial={shouldReduceMotion ? false : { opacity: 0, x: 14 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.38, duration: 0.9, ease: EDITORIAL_EASE }}
-              className="text-[11px] lg:text-xs text-color1/85 tracking-[0.42em] lg:tracking-[0.55em]"
-            >
-              based
-            </motion.p>
-            <motion.p
-              initial={shouldReduceMotion ? false : { opacity: 0, x: 14 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5, duration: 0.9, ease: EDITORIAL_EASE }}
-              className="text-[11px] lg:text-xs text-color1/85 tracking-[0.42em] lg:tracking-[0.55em]"
-            >
-              in
-            </motion.p>
-            <motion.p
-              initial={shouldReduceMotion ? false : { opacity: 0, x: 14 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.62, duration: 0.9, ease: EDITORIAL_EASE }}
-              className="text-xs lg:text-sm text-color3/95 font-extrabold tracking-[0.42em] lg:tracking-[0.55em]"
-            >
-              yemen
-            </motion.p>
-          </div>
-        </div>
-
-        {/* Bottom-left counterpoint (Desktop): Roles tucked cleanly under FRONTEND opposite DEVELOPER */}
-        <div className="hidden md:flex absolute bottom-1.5 lg:bottom-2.5 left-0 flex-col items-start gap-1.5 lg:gap-2">
+      {/* Focal 3-column editorial composition */}
+      <div className="mt-4 md:mt-7 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-stretch gap-4 md:gap-7 lg:gap-10">
+        {/* Left column (Desktop): Role stack aligned to bottom edge */}
+        <div className="hidden md:flex flex-col justify-end items-end gap-2 pb-1">
           {ROLES.map((role, idx) => (
             <motion.p
               key={role.label}
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : { clipPath: "inset(0 0 100% 0)", opacity: 0 }
-              }
+              initial={{ clipPath: "inset(0 0 100% 0)", opacity: 0 }}
               animate={{ clipPath: "inset(0 0 0% 0)", opacity: 1 }}
               transition={{
-                delay: 0.44 + idx * 0.12,
-                duration: 0.95,
+                delay: 0.45 + idx * 0.15,
+                duration: 1.1,
                 ease: EDITORIAL_EASE,
               }}
-              className={`${role.className} text-xs lg:text-sm tracking-[0.12em] transition-transform duration-300 hover:translate-x-1.5 hover:text-color1 cursor-default`}
+              className={`${role.className} text-xs lg:text-sm tracking-[0.12em] transition-transform duration-300 hover:-translate-x-1 hover:text-color1 cursor-default`}
             >
               {role.label}
             </motion.p>
           ))}
         </div>
-      </div>
 
-      {/* Mobile role strip: left-aligned along the exact left architectural margin */}
-      <div className="mt-5 flex md:hidden flex-wrap items-center justify-start gap-x-5 gap-y-1.5 text-[11px] sm:text-xs tracking-[0.12em]">
-        {ROLES.map((role, idx) => (
-          <motion.span
-            key={role.label}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              delay: 0.45 + idx * 0.1,
-              duration: 0.85,
-              ease: EDITORIAL_EASE,
-            }}
-            className={role.className}
-          >
-            {role.label}
-          </motion.span>
-        ))}
-      </div>
-
-      {/* Hairline architectural separator */}
-      <motion.div
-        aria-hidden="true"
-        initial={shouldReduceMotion ? false : { scaleX: 0, opacity: 0 }}
-        animate={{ scaleX: 1, opacity: 1 }}
-        transition={{ delay: 0.5, duration: 1.05, ease: EDITORIAL_EASE }}
-        style={{ originX: 0 }}
-        className="mt-7 md:mt-10 lg:mt-12 h-px w-full bg-color1/15"
-      />
-
-      {/* ACT 2: Signature & Action Split Band */}
-      <div className="mt-6 md:mt-8 lg:mt-9 flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
-        {/* Left: Pure AL9WEL signature (shell + solid only) */}
-        <div className="flex justify-start">
+        {/* Center focal composition: Seamless open editorial AL9WEL typography */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 1.25, ease: EDITORIAL_EASE }}
+          className="relative w-full max-w-[360px] sm:max-w-[460px] md:w-[450px] lg:w-[560px] xl:w-[610px] h-[126px] sm:h-[164px] md:h-[190px] lg:h-[214px]"
+        >
           <HeroArtwork />
+        </motion.div>
+
+        {/* Right column (Desktop): Location stack aligned to top edge */}
+        <div className="hidden md:flex flex-col justify-start items-start pt-1">
+          <div className="flex flex-col gap-2.5 lg:gap-3">
+            <motion.p
+              initial={{ opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.5, duration: 0.95, ease: EDITORIAL_EASE }}
+              className="text-xs lg:text-sm uppercase text-color1/90 tracking-[0.42em] lg:tracking-[0.65em]"
+            >
+              based
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.68, duration: 0.95, ease: EDITORIAL_EASE }}
+              className="text-xs lg:text-sm uppercase text-color1/90 tracking-[0.42em] lg:tracking-[0.65em]"
+            >
+              in
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.85, duration: 0.95, ease: EDITORIAL_EASE }}
+              className="text-xs lg:text-sm uppercase text-color3/90 font-extrabold tracking-[0.42em] lg:tracking-[0.65em]"
+            >
+              yemen
+            </motion.p>
+          </div>
+          <motion.span
+            aria-hidden="true"
+            initial={{ scaleY: 0, opacity: 0 }}
+            animate={{ scaleY: 1, opacity: 1 }}
+            transition={{ delay: 1.0, duration: 1.15, ease: EDITORIAL_EASE }}
+            style={{ originY: 0 }}
+            className="mt-4 ml-0.5 w-px flex-1 bg-gradient-to-b from-color1/30 to-transparent"
+          />
         </div>
 
-        {/* Right: Direct-answer intro copy + editorial action controls */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.62, duration: 0.95, ease: EDITORIAL_EASE }}
-          className="flex flex-col items-start md:items-end gap-5 md:pb-2"
-        >
-          <p className="text-[11px] sm:text-xs leading-relaxed text-color1/70 text-balance max-w-xs sm:max-w-sm md:max-w-md text-left md:text-right">
-            <strong className="font-normal text-color1">
-              Salem Alsawil (al9wel)
-            </strong>{" "}
-            — building modern web experiences.
-          </p>
+        {/* Mobile roles horizontal row with staggered /coder */}
+        <div className="flex md:hidden flex-wrap items-center justify-center gap-5 pb-2 text-xs tracking-[0.12em]">
+          {ROLES.map((role) => {
+            const isCoder = role.label === "/coder";
+            const isDeveloper = role.label === "/developer";
+            const delay = isCoder ? 0.35 : isDeveloper ? 0.65 : 0.88;
+            const duration = isCoder ? 0.85 : isDeveloper ? 1.0 : 1.1;
 
-          <div className="flex w-full md:w-auto items-center justify-between md:justify-end gap-6">
-            <a
-              href="#projects"
-              aria-label="Explore featured frontend projects"
-              className="group inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-color1/55 transition-colors duration-300 hover:text-color1"
-            >
-              <span>Work</span>
-              <ArrowDown
-                size={14}
-                className="transition-transform duration-300 group-hover:translate-y-0.5"
-              />
-            </a>
-
-            <a
-              href="https://wa.me/+967736584524"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Contact Salem Alsawil (al9wel) via WhatsApp"
-              className="group inline-flex items-center gap-2.5 rounded-sm border border-color1/30 bg-color1/[0.04] px-5 py-2.5 text-xs sm:text-sm uppercase tracking-[0.16em] text-color1 transition-all duration-300 hover:border-color2 hover:bg-color2 hover:text-[#101010]"
-            >
-              <span>Contact Me</span>
-              <ArrowUpRight
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
-          </div>
-        </motion.div>
+            return (
+              <motion.span
+                key={role.label}
+                initial={{ opacity: 0, y: isCoder ? 18 : 8 }}
+                animate={{ opacity: 1, y: isCoder ? 10 : 0 }}
+                transition={{
+                  delay,
+                  duration,
+                  ease: EDITORIAL_EASE,
+                }}
+                className={role.className}
+              >
+                {role.label}
+              </motion.span>
+            );
+          })}
+        </div>
       </div>
+
+      {/* Editorial intro copy & action bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.72, duration: 1.1, ease: EDITORIAL_EASE }}
+        className="mx-auto mt-6 md:mt-9 max-w-4xl border-t border-color1/15 pt-5 md:pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"
+      >
+        <p className="text-[11px] sm:text-xs leading-relaxed text-color1/70 max-w-sm text-center sm:text-left">
+          <strong className="font-normal text-color1">
+            Salem Alsawil (al9wel)
+          </strong>{" "}
+          — building modern web experiences.
+        </p>
+
+        <div className="flex items-center justify-center sm:justify-end gap-5 shrink-0">
+          <a
+            href="#projects"
+            aria-label="Explore featured frontend projects"
+            className="group inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-color1/55 transition-colors duration-300 hover:text-color1"
+          >
+            <span>Work</span>
+            <ArrowDown
+              size={14}
+              className="transition-transform duration-300 group-hover:translate-y-0.5"
+            />
+          </a>
+
+          <a
+            href="https://wa.me/+967736584524"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contact Salem Alsawil (al9wel) via WhatsApp"
+            className="group inline-flex items-center gap-2.5 rounded-sm border border-color1/30 bg-color1/[0.04] px-5 py-2.5 text-xs sm:text-sm uppercase tracking-[0.16em] text-color1 transition-all duration-300 hover:border-color2 hover:bg-color2 hover:text-[#101010]"
+          >
+            <span>Contact Me</span>
+            <ArrowUpRight
+              size={16}
+              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </a>
+        </div>
+      </motion.div>
     </section>
   );
 };

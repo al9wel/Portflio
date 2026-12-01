@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import {
   motion,
+  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -11,109 +12,43 @@ import {
 import { oswald } from "../fonts";
 
 const BRAND_LETTERS = ["A", "L", "9", "W", "E", "L"] as const;
-const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
-const HeroArtwork = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion() ?? false;
-  const [isHovered, setIsHovered] = useState(false);
+interface WordmarkLayerProps {
+  inverted?: boolean;
+  shouldReduceMotion: boolean;
+}
 
-  // Normalized pointer (-1..1) for subtle silkscreen optical parallax
-  const normX = useMotionValue(0);
-  const normY = useMotionValue(0);
-
-  const shellX = useSpring(useTransform(normX, [-1, 1], [-12, 12]), {
-    stiffness: 150,
-    damping: 22,
-  });
-  const shellY = useSpring(useTransform(normY, [-1, 1], [-7, 7]), {
-    stiffness: 150,
-    damping: 22,
-  });
-
-  const solidX = useSpring(useTransform(normX, [-1, 1], [3, -3]), {
-    stiffness: 200,
-    damping: 26,
-  });
-  const solidY = useSpring(useTransform(normY, [-1, 1], [2, -2]), {
-    stiffness: 200,
-    damping: 26,
-  });
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || shouldReduceMotion) return;
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    normX.set(((e.clientX - rect.left) / rect.width) * 2 - 1);
-    normY.set(((e.clientY - rect.top) / rect.height) * 2 - 1);
-  };
-
-  const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") return;
-    setIsHovered(true);
-  };
-
-  const handlePointerLeave = () => {
-    setIsHovered(false);
-    normX.set(0);
-    normY.set(0);
-  };
+const WordmarkLayer = ({
+  inverted = false,
+  shouldReduceMotion,
+}: WordmarkLayerProps) => {
+  const ink = inverted ? "text-[#101010]" : "text-color1";
+  const accent = inverted ? "text-[#101010]" : "text-color2";
 
   return (
-    <div
-      ref={containerRef}
-      role="img"
-      aria-label="AL9WEL typographic signature"
-      onPointerMove={handlePointerMove}
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-      className="relative inline-grid place-items-center py-2 px-3 sm:py-3 sm:px-5 -ml-3 sm:-ml-5 select-none cursor-crosshair"
-    >
-      {/* Background outline shell ("AL9WEL") cleanly framing each foreground glyph */}
-      <motion.div
-        aria-hidden="true"
-        initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.04 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.3, duration: 1.15, ease: EDITORIAL_EASE }}
-        style={shouldReduceMotion ? undefined : { x: shellX, y: shellY }}
-        className="pointer-events-none col-start-1 row-start-1 flex items-center justify-center"
-      >
-        <span
-          className={`${oswald.className} block font-bold uppercase tracking-[0.06em] leading-[0.84] text-[5.05rem] sm:text-[6.45rem] md:text-[6.6rem] lg:text-[7.9rem] text-transparent transition-[-webkit-text-stroke-color] duration-500`}
-          style={{
-            WebkitTextStroke: isHovered
-              ? "1px rgba(233, 231, 209, 0.28)"
-              : "1px rgba(233, 231, 209, 0.15)",
-          }}
-        >
-          AL9WEL
-        </span>
-      </motion.div>
-
-      {/* Foreground solid AL9WEL wordmark with signature gold 9 */}
-      <motion.div
-        style={shouldReduceMotion ? undefined : { x: solidX, y: solidY }}
-        className={`${oswald.className} relative z-10 col-start-1 row-start-1 flex items-baseline font-bold uppercase tracking-[0.055em] leading-[0.84] text-[4.15rem] sm:text-[5.3rem] md:text-[5.45rem] lg:text-[6.5rem] text-color1`}
+    <div className="relative flex h-full w-full items-center justify-center select-none">
+      {/* Monumental Open AL9WEL Wordmark */}
+      <div
+        className={`${oswald.className} relative z-10 flex items-baseline justify-center font-bold uppercase tracking-[0.06em] leading-[0.86] text-[4.3rem] sm:text-[6.1rem] md:text-[6.4rem] lg:text-[7.8rem] ${ink}`}
       >
         {BRAND_LETTERS.map((char, index) => (
-          <span key={index} className="inline-block overflow-hidden py-0.5">
-            {shouldReduceMotion ? (
-              <span className={`inline-block ${char === "9" ? "text-color2" : ""}`}>
+          <span
+            key={`${inverted ? "inv" : "base"}-${index}`}
+            className="inline-block overflow-hidden py-1"
+          >
+            {inverted || shouldReduceMotion ? (
+              <span className={`inline-block ${char === "9" ? accent : ""}`}>
                 {char}
               </span>
             ) : (
               <motion.span
-                className={`inline-block ${char === "9" ? "text-color2" : ""}`}
-                initial={{ y: "108%", opacity: 0 }}
+                className={`inline-block ${char === "9" ? accent : ""}`}
+                initial={{ y: "105%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
                 transition={{
-                  delay: 0.34 + index * 0.055,
-                  duration: 0.95,
-                  ease: EDITORIAL_EASE,
-                }}
-                whileHover={{
-                  y: -4,
-                  transition: { type: "spring", stiffness: 340, damping: 20 },
+                  delay: 0.38 + index * 0.065,
+                  duration: 1.0,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
               >
                 {char}
@@ -121,7 +56,141 @@ const HeroArtwork = () => {
             )}
           </span>
         ))}
+      </div>
+    </div>
+  );
+};
+
+const HeroArtwork = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion() ?? false;
+
+  const [isHovered, setIsHovered] = useState(false);
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const normX = useMotionValue(0);
+  const normY = useMotionValue(0);
+  const targetRadius = useMotionValue(0);
+
+  const springX = useSpring(pointerX, { stiffness: 320, damping: 32, mass: 0.5 });
+  const springY = useSpring(pointerY, { stiffness: 320, damping: 32, mass: 0.5 });
+  const springRadius = useSpring(targetRadius, {
+    stiffness: 260,
+    damping: 28,
+    mass: 0.6,
+  });
+
+  const echoX = useSpring(useTransform(normX, [-1, 1], [-14, 14]), {
+    stiffness: 140,
+    damping: 22,
+  });
+  const echoY = useSpring(useTransform(normY, [-1, 1], [-8, 8]), {
+    stiffness: 140,
+    damping: 22,
+  });
+
+  const loupeClipPath = useMotionTemplate`circle(${springRadius}px at ${springX}px ${springY}px)`;
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    pointerX.set(x);
+    pointerY.set(y);
+    normX.set((x / rect.width) * 2 - 1);
+    normY.set((y / rect.height) * 2 - 1);
+  };
+
+  const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (rect) {
+      pointerX.jump(e.clientX - rect.left);
+      pointerY.jump(e.clientY - rect.top);
+    }
+    setIsHovered(true);
+    targetRadius.set(82);
+  };
+
+  const handlePointerLeave = () => {
+    setIsHovered(false);
+    targetRadius.set(0);
+    normX.set(0);
+    normY.set(0);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    targetRadius.set(118);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    targetRadius.set(isHovered ? 82 : 0);
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      role="img"
+      aria-label="AL9WEL editorial kinetic typography specimen"
+      onPointerMove={handlePointerMove}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      className="group relative h-full w-full overflow-hidden cursor-crosshair"
+    >
+      {/* Ghost outline shell layer with subtle optical parallax */}
+      <motion.div
+        aria-hidden="true"
+        style={shouldReduceMotion ? undefined : { x: echoX, y: echoY }}
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+      >
+        <span
+          className={`${oswald.className} select-none font-bold uppercase tracking-[0.09em] leading-none text-[5.3rem] sm:text-[7.2rem] md:text-[7.5rem] lg:text-[9rem] text-transparent`}
+          style={{
+            WebkitTextStroke: "1px rgba(233, 231, 209, 0.14)",
+          }}
+        >
+          AL9WEL
+        </span>
       </motion.div>
+
+      {/* Open editorial base typography directly on site background */}
+      <WordmarkLayer shouldReduceMotion={shouldReduceMotion} />
+
+      {/* Interactive circular editorial loupe aperture on mouse hover */}
+      <motion.div
+        aria-hidden="true"
+        style={{ clipPath: loupeClipPath }}
+        className="pointer-events-none absolute inset-0 z-20 bg-color1"
+      >
+        <WordmarkLayer inverted shouldReduceMotion />
+      </motion.div>
+
+      {/* Minimal precision crosshair tracking cursor inside the loupe */}
+      {!shouldReduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{
+            x: springX,
+            y: springY,
+            opacity: isHovered ? 1 : 0,
+          }}
+          className="pointer-events-none absolute top-0 left-0 z-30 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200"
+        >
+          <div className="relative flex h-5 w-5 items-center justify-center">
+            <span className="absolute h-px w-3.5 bg-[#101010]/65" />
+            <span className="absolute h-3.5 w-px bg-[#101010]/65" />
+          </div>
+        </motion.div>
+      )}
     </div>
   );
 };

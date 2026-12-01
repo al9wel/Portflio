@@ -1,63 +1,69 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion, type Transition } from "motion/react";
 import { oswald } from "../fonts";
 
-const LINE_ONE = "Frontend".split("");
-const LINE_TWO = "Developer".split("");
-const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+const wordsLarge = "Frontend Developer".split("");
+const wordsSmall1 = "Frontend".split("");
+const wordsSmall2 = "Developer".split("");
 
 const HeroText = () => {
-  const shouldReduceMotion = useReducedMotion() ?? false;
-
-  const renderMaskedLine = (
-    letters: string[],
-    baseDelay: number,
-    reverseStagger = false
-  ) =>
-    letters.map((char, index) => {
-      const order = reverseStagger ? letters.length - 1 - index : index;
-      const delay = baseDelay + order * 0.038;
-
+  const renderLetters = (letters: string[], transition: Transition) => {
+    const middleIndex = Math.floor(letters.length / 2);
+    return letters.map((char, i) => {
+      const distanceFromCenter = Math.abs(i - middleIndex);
+      const delay = 0.08 + distanceFromCenter * 0.055;
       return (
-        <span key={index} className="inline-block overflow-hidden py-[0.04em]">
-          {shouldReduceMotion ? (
-            <span className="inline-block">{char}</span>
-          ) : (
-            <motion.span
-              initial={{ y: "108%", opacity: 0 }}
-              animate={{ y: "0%", opacity: 1 }}
-              transition={{
-                delay,
-                duration: 0.92,
-                ease: EDITORIAL_EASE,
-              }}
-              whileHover={{
-                y: -6,
-                color: "#d7bd78",
-                transition: { type: "spring", stiffness: 340, damping: 18 },
-              }}
-              className="inline-block cursor-crosshair"
-            >
-              {char}
-            </motion.span>
-          )}
-        </span>
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, y: -75, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ ...transition, delay }}
+          whileHover={{
+            y: -6,
+            color: "#d7bd78",
+            transition: { type: "spring", stiffness: 320, damping: 18 },
+          }}
+          className="inline-block mx-[1px] cursor-crosshair"
+        >
+          {char === " " ? "\u00A0" : char}
+        </motion.span>
       );
     });
+  };
 
   return (
     <h1
       aria-label="Frontend Developer — Salem Ahmed Alsawil (al9wel)"
-      className={`${oswald.className} w-full uppercase font-bold text-color1 flex flex-col gap-1 sm:gap-2 leading-[0.86] tracking-[-0.015em] text-[clamp(3.15rem,13.4vw,4.75rem)] sm:text-[5rem] md:text-[5.8rem] lg:text-[7.6rem] xl:text-[9.2rem]`}
+      className={`uppercase mt-2 md:mt-0 ${oswald.className} text-center flex flex-col justify-center items-center text-color1 leading-[0.95]`}
     >
-      {/* Row 1: Flush-left monumental anchor */}
-      <span aria-hidden="true" className="flex self-start">
-        {renderMaskedLine(LINE_ONE, 0.06, false)}
+      <span
+        aria-hidden="true"
+        className="hidden md:flex text-[4.8rem] lg:text-[6.8rem] xl:text-[8.8rem] tracking-[0.02em]"
+      >
+        {renderLetters(wordsLarge, {
+          duration: 0.95,
+          type: "spring",
+          stiffness: 115,
+          damping: 19,
+        })}
       </span>{" "}
-      {/* Row 2: Stepped flush-right editorial counterpoint */}
-      <span aria-hidden="true" className="flex self-end">
-        {renderMaskedLine(LINE_TWO, 0.16, true)}
+      <span
+        aria-hidden="true"
+        className="flex flex-col md:hidden text-[3.5rem] sm:text-[5.25rem] tracking-[0.06em] gap-0.5"
+      >
+        <span className="flex justify-center">
+          {renderLetters(wordsSmall1, {
+            duration: 1.0,
+            ease: [0.22, 1, 0.36, 1],
+          })}
+        </span>{" "}
+        <span className="flex justify-center">
+          {renderLetters(wordsSmall2, {
+            duration: 1.15,
+            ease: [0.22, 1, 0.36, 1],
+          })}
+        </span>
       </span>
     </h1>
   );
