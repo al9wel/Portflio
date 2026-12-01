@@ -47,7 +47,7 @@ const Hero = () => {
       </motion.p>
 
       {/* Focal 3-column editorial composition */}
-      <div className="mt-5 md:mt-8 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-stretch gap-5 md:gap-7 lg:gap-10">
+      <div className="mt-4 md:mt-7 flex flex-col items-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-stretch gap-4 md:gap-7 lg:gap-10">
         {/* Left column (Desktop): Role stack aligned to bottom edge */}
         <div className="hidden md:flex flex-col justify-end items-end gap-2 pb-1">
           {ROLES.map((role, idx) => (
@@ -72,14 +72,14 @@ const Hero = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 1.25, ease: EDITORIAL_EASE }}
-          className="relative w-full max-w-[360px] sm:max-w-[460px] md:w-[450px] lg:w-[560px] xl:w-[610px] h-[195px] sm:h-[225px] md:h-[250px] lg:h-[270px]"
+          className="relative w-full max-w-[360px] sm:max-w-[460px] md:w-[450px] lg:w-[560px] xl:w-[610px] h-[126px] sm:h-[164px] md:h-[190px] lg:h-[214px]"
         >
           <HeroArtwork />
         </motion.div>
 
         {/* Right column (Desktop): Location stack aligned to top edge */}
         <div className="hidden md:flex flex-col justify-start items-start pt-1">
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2.5 lg:gap-3">
             <motion.p
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
@@ -111,12 +111,12 @@ const Hero = () => {
             animate={{ scaleY: 1, opacity: 1 }}
             transition={{ delay: 1.0, duration: 1.15, ease: EDITORIAL_EASE }}
             style={{ originY: 0 }}
-            className="mt-5 ml-0.5 w-px flex-1 bg-gradient-to-b from-color1/30 to-transparent"
+            className="mt-4 ml-0.5 w-px flex-1 bg-gradient-to-b from-color1/30 to-transparent"
           />
         </div>
 
         {/* Mobile roles horizontal row with staggered /coder */}
-        <div className="flex md:hidden flex-wrap items-center justify-center gap-5 pb-2.5 text-xs tracking-[0.12em]">
+        <div className="flex md:hidden flex-wrap items-center justify-center gap-5 pb-2 text-xs tracking-[0.12em]">
           {ROLES.map((role) => {
             const isCoder = role.label === "/coder";
             const isDeveloper = role.label === "/developer";
@@ -147,7 +147,7 @@ const Hero = () => {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.72, duration: 1.1, ease: EDITORIAL_EASE }}
-        className="mx-auto mt-8 md:mt-11 max-w-4xl border-t border-color1/15 pt-5 md:pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"
+        className="mx-auto mt-6 md:mt-9 max-w-4xl border-t border-color1/15 pt-5 md:pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"
       >
         <p className="text-[11px] sm:text-xs leading-relaxed text-color1/70 max-w-sm text-center sm:text-left">
           <strong className="font-normal text-color1">

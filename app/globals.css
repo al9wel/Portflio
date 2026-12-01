@@ -77,36 +77,3 @@ body {
         mix-blend-mode: overlay;
     }
 }
-
-.hero-scan-slit {
-    clip-path: inset(0 100% 0 0);
-    animation: hero-scan-slit 9s cubic-bezier(0.45, 0, 0.25, 1) 2.2s infinite;
-    will-change: clip-path;
-}
-
-@keyframes hero-scan-slit {
-    0%,
-    26% {
-        clip-path: inset(0 100% 0 0%);
-    }
-
-    32% {
-        clip-path: inset(0 84% 0 0%);
-    }
-
-    62% {
-        clip-path: inset(0 0% 0 84%);
-    }
-
-    68%,
-    100% {
-        clip-path: inset(0 0% 0 100%);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-scan-slit {
-        animation: none;
-        display: none;
-    }
-}
